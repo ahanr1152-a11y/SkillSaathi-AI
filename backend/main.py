@@ -13,7 +13,9 @@ load_dotenv(ROOT / "backend" / ".env")
 DB = ROOT / "database" / "skillsaathi.db"
 DB.parent.mkdir(exist_ok=True)
 app = FastAPI(title="SkillSaathi AI")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
+origins=[x.strip() for x in os.getenv("FRONTEND_ORIGINS","http://localhost:5173").split(",") if x.strip()]
+frontend_host=os.getenv("FRONTEND_ORIGIN_HOST","").strip()
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_origin_regex=(rf"https://{__import__('re').escape(frontend_host)}" if frontend_host else None), allow_methods=["*"], allow_headers=["*"])
 
 def conn():
     c=sqlite3.connect(DB); c.row_factory=sqlite3.Row; return c
