@@ -1,7 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import {Activity,ArrowDown,ArrowLeft,ArrowRight,BarChart3,BookOpen,Check,ChevronDown,CircleHelp,Clock3,Compass,Headphones,LayoutDashboard,Lightbulb,LockKeyhole,Menu,Mic,MicOff,Play,Plus,Send,Settings,ShieldCheck,Sparkles,Square,Target,TrendingUp,Volume2, WandSparkles,X} from 'lucide-react';
 import {Area,AreaChart,CartesianGrid,ResponsiveContainer,Tooltip,XAxis,YAxis} from 'recharts';
-const API=`${import.meta.env.VITE_API_URL||(import.meta.env.VITE_API_HOST?`https://${import.meta.env.VITE_API_HOST}`:'http://localhost:8000')}`.replace(/\/$/,'')+'/api';
+const apiHost=import.meta.env.VITE_API_HOST;
+const apiOrigin=import.meta.env.VITE_API_URL||(apiHost?`https://${apiHost.includes('.')?apiHost:`${apiHost}.onrender.com`}`:'http://localhost:8000');
+const API=`${apiOrigin}`.replace(/\/$/,'')+'/api';
 const skills=['English Communication','HR Interview','Technical Interview','Python Programming','Artificial Intelligence','Machine Learning','Public Speaking','Hackathon Pitch Practice','Group Discussion'];
 const nav=[['Overview',LayoutDashboard],['AI Voice Tutor',Headphones],['Explore Skills',Compass],['Mock Interview',Target],['Pitch Practice',Sparkles],['Learning Roadmap',BookOpen],['Performance Analytics',BarChart3],['Practice History',Clock3],['Settings',Settings]] as const;
 type Assess={score:number;criteria:Record<string,number>;strengths:string[];weaknesses:string[];mistakes:string[];suggestions:string[];improved_answer:string;recommended_next_practice:string;next_question:string;next_difficulty:string;concept_explanation?:string};
